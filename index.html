@@ -98,22 +98,21 @@ footer{padding:34px max(5vw,18px) 46px;font-size:15px;color:var(--soft)}footer .
 </div></section>
 
 <section class="band light end" id="price"><div class="in"><h2 data-head>Launch price for the first 50 buyers</h2>
-<p class="price"><b data-now>$14</b><span data-then>then $97</span></p><p class="when" data-when>Until January 30, 2027, or when 50 are sold</p>
+<p class="price"><b data-now>$14</b><span data-then>then $97</span></p><p class="when" data-when>Only the first 50 copies are sold for $14</p>
 <div class="cta"><a class="btn" data-buy href="#">Get Pro Video Editor</a></div><p class="note" style="color:#5b4770" data-status></p></div></section>
 </main>
 <footer><div class="in"><a href="https://www.instagram.com/thevsllab/">Instagram</a><a href="https://www.youtube.com/@THEVSLLAB">YouTube</a><a href="https://www.tiktok.com/@the.vsl.lab">TikTok</a><a href="https://www.facebook.com/profile.php?id=61597884820801">Facebook</a><p>The VSL Lab is independent. It is not affiliated with or endorsed by Anthropic, Adobe or Blackmagic Design. Claude, Premiere Pro and DaVinci Resolve belong to their owners.</p></div></footer>
 <script>{
 // SET THESE. BUY_URL: the Gumroad link (empty: the buttons open an Instagram message instead).
-// LAUNCH_OPEN: set to false as soon as Gumroad has sold the 50 launch copies. The date switches by itself.
-const BUY_URL='', LAUNCH_OPEN=true, LAUNCH_PRICE='$14', PRICE='$97', ENDS=new Date('2027-01-31T08:00:00Z');
+// LAUNCH_OPEN: set to false as soon as Gumroad has sold the 50 launch copies.
+const BUY_URL='', LAUNCH_OPEN=true, LAUNCH_PRICE='$14', PRICE='$97';
 const dm='https://ig.me/m/thevsllab', $=q=>document.querySelectorAll(q), set=(q,t)=>$(q).forEach(n=>n.textContent=t);
-const draw=()=>{const left=ENDS-Date.now(), launch=LAUNCH_OPEN&&left>0, d=Math.floor(left/864e5), h=Math.floor(left/36e5)%24, m=Math.floor(left/6e4)%60;
+const launch=LAUNCH_OPEN;
  $('[data-buy]').forEach(a=>{a.href=BUY_URL||dm;a.textContent=BUY_URL?`Get it for ${launch?LAUNCH_PRICE:PRICE}`:'Message us “LAB”'});
  set('[data-status]',BUY_URL?'Secure checkout on Gumroad. One payment, one computer.':'Send “LAB” on Instagram and we’ll send you the link.');
  set('[data-line]',launch?`${LAUNCH_PRICE} for the first 50 buyers, then ${PRICE}`:`${PRICE}, one payment`);
  set('[data-head]',launch?'Launch price for the first 50 buyers':'One payment, no subscription'); set('[data-now]',launch?LAUNCH_PRICE:PRICE); set('[data-then]',launch?`then ${PRICE}`:'');
- set('[data-when]',launch?`Until January 30, 2027 (Pacific time), or when 50 are sold. ${d?d+(d===1?' day ':' days '):''}${h} h ${m} min left`:'')};
-draw();setInterval(draw,3e4);
+ set('[data-when]',launch?`Only the first 50 copies are sold for ${LAUNCH_PRICE}`:'');
 const W=[[['You send footage, a script or an idea','One message in plain words'],['It shows a storyboard','A picture, line and movement for every beat'],['You approve it or leave notes','Nothing is built until you say yes'],['It builds the video','Following the plan you approved'],['You review the first version','Comment on any moment, get the next one']],[['You send footage, a script or an idea','One message in plain words'],['You have a coffee','No more questions'],['It plans, cuts, animates and mixes','And checks its own frames and sound'],['You come back to a finished first version','Ready in the review room'],['You leave notes if you want changes','And it makes the next one']]];
 const s=document.getElementById('steps'),B=document.querySelectorAll('.pick button');
 const show=i=>{s.replaceChildren(...W[i].map(([t,d])=>{const l=document.createElement('li'),m=document.createElement('small');l.textContent=t;m.textContent=d;l.append(m);return l}));B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==i))};
